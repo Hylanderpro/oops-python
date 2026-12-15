@@ -15,29 +15,31 @@
 #6. Prevent direct modification of available copies.
 
 class Library:
-    def __init__(self, book_name, author, available_copies):
-        self.__book_name = book_name
+    def __init__(self, name, author, copies):
+        self.__book_name = name
         self.__author = author
-        self.__available_copies = available_copies
+        self.__available_copies = copies
 
     def borrow_book(self):
         if self.__available_copies > 0:
             self.__available_copies -= 1
-            print(f"You purchased {self.__book_name}' by {self.__author}")
+            print("Book borrowed")
         else:
-            print(f"No copies of {self.__book_name}")
+            print("No copies available")
 
     def return_book(self):
         self.__available_copies += 1
-        print(f"You returned {self.__book_name}")
+        print("Book returned")
 
     def get_available_copies(self):
         return self.__available_copies
 
-book = Library("Harry Potter", "J K Rowling", 2)
-book.borrow_book()
-book.borrow_book()
-book.borrow_book()     
-book.return_book()
-book.__available_copies=100
-print("Available copies:", book.get_available_copies())
+
+b = Library("Wings of Fire", "APJ Abdul Kalam", 9)
+
+b.borrow_book()
+b.borrow_book()
+b.borrow_book()
+b.return_book()
+
+print("Available copies:", b.get_available_copies())
