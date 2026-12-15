@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
-
 class Payment(ABC):
+
     @abstractmethod
     def process_payment(self, amount):
         pass
@@ -12,25 +12,27 @@ class Payment(ABC):
 
 class UPI(Payment):
     def process_payment(self, amount):
-        final_amount = amount + amount * 0.02
-        print(f"UPI - Final Amount: ₹{final_amount:.2f}")
+        charge = amount * 2 / 100
+        print("UPI:", amount + charge)
 
 
 class CreditCard(Payment):
     def process_payment(self, amount):
-        final_amount = amount + amount * 0.05
-        print(f"Credit Card - Final Amount: ₹{final_amount:.2f}")
+        charge = amount * 5 / 100
+        print("Credit Card:", amount + charge)
 
 
 class NetBanking(Payment):
     def process_payment(self, amount):
-        print(f"Net Banking - Final Amount: ₹{amount:.2f}")
+        print("Net Banking:", amount)
 
 
-payments = [UPI(), CreditCard(), NetBanking()]
-amount = 1000
+p1 = UPI()
+p2 = CreditCard()
+p3 = NetBanking()
 
-for payment in payments:
-    payment.display_message()
-    payment.process_payment(amount)
-    print()
+payments = [p1, p2, p3]
+
+for i in payments:
+    i.display_message()
+    i.process_payment(1000)
